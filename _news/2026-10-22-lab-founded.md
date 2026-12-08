@@ -1,4 +1,4 @@
 ---
 date: 2026-10-22
 ---
-think lab is being set up.
+Think Lab is being set up.
