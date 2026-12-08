@@ -1,10 +1,12 @@
 /* think lab. One family (Lexend). Type scale 13 (labels, dates) / 14 (menu and all text) / 20 (page titles), spacing on an 8px rhythm. */
 :root {
-  --bg: #fbfaf9;
+  --bg: #ffffff;
   --fg: #1a1716;
   --muted: #6e6461;
   --rule: #e7e1df;
-  --accent: #bb271a;
+  --accent: #dc234b;
+  --pop: #ffe500;
+  --on-pop: #1a1716;
   --wm-filter: none;
   --font: "Lexend", "Helvetica Neue", Arial, sans-serif;
   --s-small: 13px;
@@ -13,9 +15,9 @@
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --bg: #24211f; --fg: #d8d1cd; --muted: #9b918d; --rule: #3a3533; --accent: #e06a5c; --wm-filter: none; color-scheme: dark; }
+  :root:not([data-theme="light"]) { --bg: #24211f; --fg: #d8d1cd; --muted: #9b918d; --rule: #3a3533; --accent: #e06a5c; --pop: #ffe500; --on-pop: #1a1716; --wm-filter: none; color-scheme: dark; }
 }
-:root[data-theme="dark"] { --bg: #24211f; --fg: #d8d1cd; --muted: #9b918d; --rule: #3a3533; --accent: #e06a5c; --wm-filter: none; color-scheme: dark; }
+:root[data-theme="dark"] { --bg: #24211f; --fg: #d8d1cd; --muted: #9b918d; --rule: #3a3533; --accent: #e06a5c; --pop: #ffe500; --on-pop: #1a1716; --wm-filter: none; color-scheme: dark; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -33,16 +35,19 @@ body {
 h1, h2, h3, p { margin: 0; text-wrap: balance; }
 p { text-wrap: pretty; }
 a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; }
-a:hover { color: var(--accent); text-decoration-color: currentColor; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* Highlighter: a yellow band set slightly low, sitting under the lower half of the text and dipping below it */
+a:hover { color: var(--on-pop); text-decoration: none; background: linear-gradient(var(--pop), var(--pop)) no-repeat 0 100% / 100% 62%; padding-bottom: 3px; }
+a:focus-visible { outline: 2px solid var(--pop); outline-offset: 3px; }
+.nav-home:hover { background: none; }
+::selection { background: var(--pop); color: var(--on-pop); }
 img { max-width: 100%; }
 
 /* Header */
 .nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; }
 .wordmark { display: block; width: 136px; height: auto; filter: var(--wm-filter); }
-.nav-links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: var(--s-body); font-weight: 400; }
-.nav-links a { color: var(--muted); text-decoration: none; }
-.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--fg); }
+.nav-links { margin-right: -6px; display: flex; flex-wrap: wrap; gap: 6px 8px; font-size: var(--s-body); font-weight: 400; }
+.nav-links a { color: var(--muted); text-decoration: none; padding: 0 6px 2px; }
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--on-pop); background: linear-gradient(var(--pop), var(--pop)) no-repeat 0 100% / 100% 64%; padding-bottom: 2px; }
 .nav-links a[aria-current="page"] { font-weight: 600; }
 
 /* Page */
@@ -102,6 +107,12 @@ h3 { font-size: var(--s-body); font-weight: 600; line-height: 1.4; }
 .statement .subtitle { font-size: var(--s-small); color: var(--muted); }
 .statement p, .statement li { line-height: 1.75; }
 .statement ul { margin: 0; padding-left: 1.25em; display: grid; gap: 12px; }
-.statement li::marker { color: var(--accent); }
+.statement li::marker { color: var(--muted); }
 .statement strong { font-weight: 600; }
 .statement .signature { margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: var(--s-small); color: var(--muted); }
+
+/* Dark mode: the low highlighter stroke would leave the top of dark letters on a dark page, so the yellow covers the whole word there */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) a:hover, :root:not([data-theme="light"]) .nav-links a[aria-current="page"] { background-size: 100% 100%; }
+}
+:root[data-theme="dark"] a:hover, :root[data-theme="dark"] .nav-links a[aria-current="page"] { background-size: 100% 100%; }
