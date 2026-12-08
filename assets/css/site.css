@@ -36,7 +36,7 @@ h1, h2, h3, p { margin: 0; text-wrap: balance; }
 p { text-wrap: pretty; }
 a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; }
 /* Highlighter: a yellow band set slightly low, sitting under the lower half of the text and dipping below it */
-a:hover { color: var(--on-pop); text-decoration: none; background: linear-gradient(var(--pop), var(--pop)) no-repeat left 0 bottom 0.05em / 100% 0.7em; padding: 0 2px; margin: 0 -2px; }
+a:hover { color: var(--on-pop); text-decoration: none; background: linear-gradient(var(--pop), var(--pop)) no-repeat left 0 bottom 0 / 100% 0.7em; padding: 0 2px 2px; margin: 0 -2px; }
 a:focus-visible { outline: 2px solid var(--pop); outline-offset: 3px; }
 .nav-home:hover { background: none; }
 ::selection { background: var(--pop); color: var(--on-pop); }
