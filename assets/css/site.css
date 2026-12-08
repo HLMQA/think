@@ -110,3 +110,9 @@ h3 { font-size: var(--s-body); font-weight: 600; line-height: 1.4; }
 .statement li::marker { color: var(--muted); }
 .statement strong { font-weight: 600; }
 .statement .signature { margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: var(--s-small); color: var(--muted); }
+
+/* Dark mode: the low highlighter stroke would leave the top of dark letters on a dark page, so the yellow covers the whole word there */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) a:hover, :root:not([data-theme="light"]) .nav-links a[aria-current="page"] { background-size: 100% 100%; }
+}
+:root[data-theme="dark"] a:hover, :root[data-theme="dark"] .nav-links a[aria-current="page"] { background-size: 100% 100%; }
