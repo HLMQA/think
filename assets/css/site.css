@@ -35,7 +35,8 @@ body {
 h1, h2, h3, p { margin: 0; text-wrap: balance; }
 p { text-wrap: pretty; }
 a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; }
-a:hover { background: var(--pop); color: var(--on-pop); text-decoration-color: currentColor; }
+/* Highlighter: a yellow band set slightly low, sitting under the lower half of the text and dipping below it */
+a:hover { color: var(--on-pop); text-decoration: none; background: linear-gradient(var(--pop), var(--pop)) no-repeat 0 100% / 100% 62%; padding-bottom: 3px; }
 a:focus-visible { outline: 2px solid var(--pop); outline-offset: 3px; }
 .nav-home:hover { background: none; }
 ::selection { background: var(--pop); color: var(--on-pop); }
@@ -44,10 +45,10 @@ img { max-width: 100%; }
 /* Header */
 .nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; }
 .wordmark { display: block; width: 136px; height: auto; filter: var(--wm-filter); }
-.nav-links { margin-right: -8px; display: flex; flex-wrap: wrap; gap: 6px 8px; font-size: var(--s-body); font-weight: 400; }
-.nav-links a { color: var(--muted); text-decoration: none; padding: 2px 8px; }
-.nav-links a:hover { color: var(--on-pop); background: var(--pop); }
-.nav-links a[aria-current="page"] { color: var(--on-pop); background: var(--pop); font-weight: 600; }
+.nav-links { margin-right: -6px; display: flex; flex-wrap: wrap; gap: 6px 8px; font-size: var(--s-body); font-weight: 400; }
+.nav-links a { color: var(--muted); text-decoration: none; padding: 0 6px 2px; }
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--on-pop); background: linear-gradient(var(--pop), var(--pop)) no-repeat 0 100% / 100% 64%; padding-bottom: 2px; }
+.nav-links a[aria-current="page"] { font-weight: 600; }
 
 /* Page */
 .page { margin-top: 88px; flex: 1 0 auto; }
